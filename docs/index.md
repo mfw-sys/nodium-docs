@@ -33,7 +33,7 @@ import { APP_REPO_URL } from './.vitepress/siteConfig'
     </div>
 
 ```bash
-git clone https://github.com/your-username/nodium.git && cd nodium
+git clone https://github.com/mfw-sys/nodium.git && cd nodium
 docker compose up -d --build
 docker exec nodium mtr --version
 ```
@@ -93,5 +93,7 @@ docker exec nodium mtr --version
       </div>
     </div>
   </section>
+
+  <SupportSection />
 
 </div>

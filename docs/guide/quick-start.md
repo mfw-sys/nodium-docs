@@ -13,7 +13,7 @@ Deploy a working **nodium** instance in under 5 minutes using Docker Compose.
 Clone the repository and start nodium in detached mode:
 
 ```bash
-git clone https://github.com/your-username/nodium.git
+git clone https://github.com/mfw-sys/nodium.git
 cd nodium
 docker compose up -d --build
 ```

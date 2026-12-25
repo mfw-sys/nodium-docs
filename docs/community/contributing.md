@@ -65,6 +65,13 @@ Vite's dev server proxies `/api/*` requests to `http://localhost:8000`.
 
 If you discover a security vulnerability (such as an RBAC bypass, SSRF in synthetic checks, or XSS), please **do not** open a public GitHub issue. Report it privately to the maintainers via GitHub Security Advisories on the main repository so it can be patched before public disclosure.
 
+## Support & Sponsor
+
+If **nodium** helps your team monitor infrastructure reliably, you can support ongoing development:
+
+- [Buy Me a Coffee](https://buymeacoffee.com/mauree)
+- [Saweria](https://saweria.co/remindo)
+
 ## License
 
 nodium and its documentation are released under the **MIT License**.

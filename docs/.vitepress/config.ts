@@ -3,7 +3,8 @@ import {
   APP_REPO_URL,
   DOCS_REPO_URL,
   LICENSE,
-  SITE_NAME
+  SITE_NAME,
+  SPONSOR_LINKS
 } from './siteConfig'
 
 export default defineConfig({
@@ -73,6 +74,13 @@ export default defineConfig({
         text: 'Contributing',
         link: '/community/contributing',
         activeMatch: '/community/'
+      },
+      {
+        text: 'Sponsor',
+        items: [
+          { text: 'Buy Me a Coffee', link: SPONSOR_LINKS.buyMeACoffee },
+          { text: 'Saweria', link: SPONSOR_LINKS.saweria }
+        ]
       }
     ],
 

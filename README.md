@@ -37,7 +37,7 @@ All repository, organization, and Docker image constants are centralized in [`do
 
 ```ts
 export const SITE_NAME = 'nodium'
-export const GITHUB_ORG = 'your-username'
+export const GITHUB_ORG = 'mfw-sys'
 export const APP_REPO_URL = `https://github.com/${GITHUB_ORG}/nodium`
 export const DOCS_REPO_URL = `https://github.com/${GITHUB_ORG}/nodium-docs`
 export const DOCKER_IMAGE = `ghcr.io/${GITHUB_ORG}/nodium:latest`
