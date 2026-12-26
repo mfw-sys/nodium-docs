@@ -28,15 +28,26 @@ import { APP_REPO_URL } from './.vitepress/siteConfig'
   <!-- Quick Start Docker Preview Card -->
   <section class="nd-quickstart-card">
     <div class="nd-quickstart-header">
-      <span class="nd-quickstart-title">Launch in 3 commands</span>
-      <span class="nd-quickstart-spec">Runs smoothly on 2 vCPU · 2 GB RAM VPS</span>
+      <span class="nd-quickstart-title">Launch in seconds</span>
+      <span class="nd-quickstart-spec">Multi-arch (amd64 / arm64) · 2 vCPU · 2 GB RAM</span>
     </div>
 
-```bash
+::: code-group
+
+```bash [GHCR (Recommended)]
+curl -fsSL https://raw.githubusercontent.com/mfw-sys/nodium/main/docker-compose.yml -o docker-compose.yml
+# Uses image: ghcr.io/mfw-sys/nodium:latest
+docker compose up -d
+docker exec nodium mtr --version
+```
+
+```bash [Build from Source]
 git clone https://github.com/mfw-sys/nodium.git && cd nodium
 docker compose up -d --build
 docker exec nodium mtr --version
 ```
+
+:::
 
   </section>
 

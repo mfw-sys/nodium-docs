@@ -8,7 +8,7 @@ When SQLite runs in `WAL` mode, active writes live in `<db>.db-wal` and `<db>.db
 
 ## Safe Online SQLite Backup
 
-Use Python's built-in `sqlite3.backup()` API inside the running container to create a consistent, lock-safe point-in-time snapshot without stopping nodium:
+Use Python's built-in `sqlite3.backup()` API inside the running `nodium` container to create a consistent, lock-safe point-in-time snapshot without stopping monitoring:
 
 ```bash
 docker exec nodium python3 -c "
@@ -22,6 +22,10 @@ src.close()
 "
 ```
 
+::: info Legacy `pinger.db` Deployments
+If you upgraded an older deployment that still stores its database at `/app/data/pinger.db`, adjust the source path in the `sqlite3.connect(...)` call accordingly.
+:::
+
 ::: tip Verify Backup Integrity
 Always verify a backup with `PRAGMA integrity_check;` before relying on it for disaster recovery:
 ```bash
@@ -29,6 +33,38 @@ docker exec nodium python3 -c "import sqlite3; print(sqlite3.connect('/app/data/
 ```
 Expected output: `('ok',)`
 :::
+
+---
+
+## Upgrading with GHCR (Recommended)
+
+Always take an online SQLite backup first, then pull the updated prebuilt multi-arch image and recreate the container:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Verify the upgraded container is healthy and inspect startup logs:
+
+```bash
+docker logs -f --tail=50 nodium
+```
+
+---
+
+## Upgrading from Source
+
+If you deployed by cloning the source repository (`git clone`):
+
+```bash
+cd /opt/nodium
+git pull origin main
+docker compose up -d --build
+docker logs -f --tail=50 nodium
+```
+
+---
 
 ## Scheduled Cron Backup Script
 
@@ -76,35 +112,14 @@ To restore from a compressed backup:
 # 1. Stop nodium cleanly
 docker compose down
 
-# 2. Decompress the backup
-gunzip -c /opt/nodium/backups/nodium-20261225-020000.db.gz > /tmp/restore.db
+# 2. Decompress the backup into your mounted ./data directory
+gunzip -c /opt/nodium/backups/nodium-20261225-020000.db.gz > /opt/nodium/data/nodium.db
 
-# 3. Copy into the persistent volume (remove stale WAL/SHM files)
-docker run --rm -v nodium_data:/data -v /tmp:/backup alpine sh -c "
-  rm -f /data/nodium.db-wal /data/nodium.db-shm &&
-  cp /backup/restore.db /data/nodium.db
-"
-rm -f /tmp/restore.db
+# 3. Remove stale WAL/SHM sidecar files if present
+rm -f /opt/nodium/data/nodium.db-wal /opt/nodium/data/nodium.db-shm
 
 # 4. Start nodium
 docker compose up -d
-```
-
-## Zero-Downtime Upgrade Workflow
-
-1. Take an on-demand online backup using the script above.
-2. Pull the latest changes and rebuild the container:
-
-```bash
-cd /opt/nodium
-git pull
-docker compose up -d --build
-```
-
-3. Verify the upgraded container is healthy and check logs:
-
-```bash
-docker compose logs -f --tail=50 nodium
 ```
 
 ## Next Steps
